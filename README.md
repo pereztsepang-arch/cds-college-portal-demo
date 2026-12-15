@@ -10,4 +10,6 @@ Open `index.html` in a browser. Use **View as student** or **View as staff** to 
 
 This is a demo only. It has no real authentication, backend, payment processing, or secure student records. Do not enter real personal or financial information.
 
-The site is deployed to GitHub Pages by `.github/workflows/pages.yml` whenever changes are pushed to `main`.
+## Publish with GitHub Pages
+
+For the first deployment, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` will then publish this site on pushes to `main`.
