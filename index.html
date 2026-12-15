@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sample student and staff portal demo for CDS College.">
+<title>CDS College Portal — Demo</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fc;--card:#fff;--ink:#17213a;--muted:#5b6680;--line:#dce2ed;--blue:#12468f;--red:#c52e3b;--green:#16784b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.top{background:var(--blue);color:#fff}.wrap{max-width:980px;margin:auto;padding:16px}.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{font-size:1.2rem;font-weight:750}.role{display:flex;gap:8px}.role button{border:1px solid #ffffff99;border-radius:8px;background:transparent;color:#fff;padding:7px 12px}.role button[aria-pressed=true]{background:#fff;color:var(--blue)}.banner{background:#fff3d4;color:#5a4305;padding:10px 16px;text-align:center;font-size:.92rem;border-bottom:1px solid #ead9a6}nav{background:var(--card);border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:4px;overflow:auto;padding-top:0;padding-bottom:0}nav button{white-space:nowrap;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);padding:13px 12px}nav button[aria-current=page]{color:var(--ink);border-color:var(--red);font-weight:700}main{padding:24px 0 42px}h1,h2,h3{line-height:1.2}h1{font-size:1.8rem;margin:0 0 5px}h2{font-size:1.12rem;margin:0 0 12px}h3{font-size:1rem;margin:0}.sub,.muted{color:var(--muted)}.sub{margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.hero{background:var(--blue);color:white;border-color:transparent}.hero .muted{color:#dbe7ff}.stat{font-size:2rem;font-weight:800}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0}.hero .row{border-color:#ffffff44}.row:first-of-type{border-top:0}.time{font-weight:650;white-space:nowrap}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.86rem}.good{color:var(--green)}.bad{color:var(--red)}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.9rem}td.num,th.num{text-align:right}.scroll{overflow:auto}.notice{padding:12px 0;border-top:1px solid var(--line)}.notice:first-child{border-top:0}.notice p{margin:4px 0}.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:9px 14px;font-weight:650}.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}label{display:block;font-weight:650;margin:10px 0 4px}input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit}textarea{min-height:84px;resize:vertical}.empty{color:var(--muted)}footer{color:var(--muted);font-size:.9rem;padding-bottom:26px}@media(max-width:600px){main{padding-top:18px}.bar{align-items:flex-start}.role{width:100%}.role button{flex:1}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap bar"><div class="brand">CDS College Portal</div><div class="role" aria-label="Demo role"><button id="studentRole" type="button" aria-pressed="true">View as student</button><button id="staffRole" type="button" aria-pressed="false">View as staff</button></div></div></div>
+<div class="banner"><strong>Demo only:</strong> fictional sample information; no real accounts, payments, or secure sign-in. Changes are saved only in this browser.</div>
+<nav aria-label="Portal sections"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="app"></main>
+<footer class="wrap">CDS College portal concept · Static demo, not an official live student information system.</footer>
+<script>
+const students=[
+ {id:"DEMO-014",name:"Tendai Moyo",marks:[72,58,81,46,67],fees:[450,300]},
+ {id:"DEMO-021",name:"Rudo Chikwanha",marks:[85,77,69,71,80],fees:[450,450]},
+ {id:"DEMO-033",name:"Farai Ncube",marks:[52,44,61,38,55],fees:[450,150]}
+];
+const courses=["Business Communication","Principles of Management","Computer Applications","Financial Accounting","Entrepreneurship"];
+const timetable={Mon:[["08:00","10:00",courses[0]],["10:30","12:30",courses[1]]],Tue:[["09:00","11:00",courses[2]],["14:00","16:00",courses[4]]],Wed:[["08:00","10:00",courses[3]],["10:30","12:30",courses[0]]],Thu:[["09:00","12:00",courses[2]]],Fri:[["08:00","10:00",courses[1]],["10:30","12:30",courses[4]]]};
+const days={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"};
+const seedNotices=[{title:"End-of-semester exams",body:"Sample notice: exam information will be shared here.",date:"10 Dec 2026"},{title:"Online class links",body:"Sample notice: class links would be posted before each session.",date:"1 Dec 2026"}];
+let role="student",tab="home",notices=readNotices();
+function readNotices(){try{const x=JSON.parse(localStorage.getItem("cds-demo-notices"));return Array.isArray(x)?x:seedNotices.slice()}catch{return seedNotices.slice()}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function grade(n){return n>=75?"Distinction":n>=65?"Merit":n>=50?"Credit":n>=40?"Pass":"Fail"}
+function money(n){return "$"+Number(n).toLocaleString("en-US")}
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+const studentTabs=[["home","Home"],["timetable","Timetable"],["results","Results"],["fees","Fees"],["notices","Notices"],["programmes","Programmes"]];
+const staffTabs=[["overview","Overview"],["students","Students"],["notices","Notices"]];
+function noticeCards(){return notices.length?notices.map(n=>`<article class="notice"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><span class="muted">${esc(n.date)}</span></article>`).join(""):'<p class="empty">No notices yet.</p>'}
+function render(){
+ const tabs=role==="staff"?staffTabs:studentTabs;
+ if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
+ nav.innerHTML=tabs.map(([id,label])=>`<button type="button" data-tab="${id}" ${id===tab?'aria-current="page"':''}>${label}</button>`).join("");
+ document.getElementById("studentRole").setAttribute("aria-pressed",String(role==="student"));document.getElementById("staffRole").setAttribute("aria-pressed",String(role==="staff"));
+ app.innerHTML=role==="staff"?staffView():studentView();
+}
+function studentView(){
+ const s=students[0],owing=s.fees[0]-s.fees[1];
+ if(tab==="home")return `<h1>Welcome, ${esc(s.name.split(" ")[0])}</h1><p class="sub">Your sample portal summary.</p><div class="grid"><section class="card hero"><h2>Monday classes</h2>${timetable.Mon.map(c=>`<div class="row"><span>${esc(c[2])}</span><span class="time">${c[0]}–${c[1]}</span></div>`).join("")}</section><section class="card"><h2>Fee balance</h2><div class="stat ${owing?"bad":"good"}">${money(owing)}</div><p class="muted">Sample balance only.</p></section><section class="card" style="grid-column:1/-1"><h2>Latest notices</h2>${noticeCards()}</section></div>`;
+ if(tab==="timetable")return `<h1>Timetable</h1><p class="sub">Weekly sample online classes.</p><div class="grid">${Object.entries(timetable).map(([d,items])=>`<section class="card"><h2>${days[d]}</h2>${items.map(c=>`<div class="row"><span>${esc(c[2])}</span><span class="time">${c[0]}–${c[1]}</span></div>`).join("")}</section>`).join("")}</div>`;
+ if(tab==="results")return `<h1>Results</h1><p class="sub">Sample semester marks for ${esc(s.name)}.</p><section class="card scroll"><table><thead><tr><th>Course</th><th class="num">Mark</th><th>Grade</th></tr></thead><tbody>${s.marks.map((m,i)=>`<tr><td>${courses[i]}</td><td class="num">${m}%</td><td><span class="pill ${m>=50?"good":"bad"}">${grade(m)}</span></td></tr>`).join("")}</tbody></table></section>`;
+ if(tab==="fees")return `<h1>Fees</h1><p class="sub">Example statement, in USD.</p><section class="card"><div class="row"><span>Tuition</span><span class="time">Charged ${money(s.fees[0])}</span></div><div class="row"><span>Paid</span><span class="time">${money(s.fees[1])}</span></div><div class="row"><strong>Balance</strong><strong>${money(s.fees[0]-s.fees[1])}</strong></div></section>`;
+ if(tab==="notices")return `<h1>Notices</h1><p class="sub">Sample college announcements.</p><section class="card">${noticeCards()}</section>`;
+ return `<h1>Programmes</h1><p class="sub">Example programmes on offer.</p><div class="grid"><section class="card"><h2>Diplomas</h2><p>Business Management · Information Technology · Community Development</p></section><section class="card"><h2>Certificates</h2><p>Tourism and Hospitality · Project Monitoring and Evaluation</p></section></div>`;
+}
+function staffView(){
+ if(tab==="overview")return `<h1>Staff dashboard</h1><p class="sub">Browse sample records and post a demo notice.</p><div class="grid"><section class="card hero"><h2>Students</h2><div class="stat">${students.length}</div><p class="muted">Fictional demo profiles</p></section><section class="card"><h2>Balances outstanding</h2><div class="stat">${students.filter(s=>s.fees[1]<s.fees[0]).length}</div><p class="muted">Sample data only</p></section><section class="card"><h2>Quick links</h2><div class="row"><span>Student records</span><button class="btn secondary" data-go="students">Open</button></div><div class="row"><span>Post announcements</span><button class="btn secondary" data-go="notices">Open</button></div></section></div>`;
+ if(tab==="students")return `<h1>Students</h1><p class="sub">Fictional sample data; no real records are stored.</p><section class="card scroll"><table><thead><tr><th>Name</th><th>ID</th><th class="num">Average</th><th class="num">Fee balance</th></tr></thead><tbody>${students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.id)}</td><td class="num">${Math.round(s.marks.reduce((a,b)=>a+b,0)/s.marks.length)}%</td><td class="num">${money(s.fees[0]-s.fees[1])}</td></tr>`).join("")}</tbody></table></section>`;
+ return `<h1>Notices</h1><p class="sub">Post a sample announcement. It is saved in this browser only.</p><div class="grid"><section class="card"><h2>Post a notice</h2><form id="noticeForm"><label for="title">Title</label><input id="title" maxlength="100" required><label for="body">Message</label><textarea id="body" maxlength="500" required></textarea><button class="btn" type="submit" style="margin-top:12px">Post notice</button></form></section><section class="card"><h2>Published notices</h2>${noticeCards()}</section></div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.tab){tab=b.dataset.tab;render()}else if(b.dataset.go){tab=b.dataset.go;render()}});
+document.getElementById("studentRole").addEventListener("click",()=>{role="student";tab="home";render()});document.getElementById("staffRole").addEventListener("click",()=>{role="staff";tab="overview";render()});
+document.addEventListener("submit",e=>{if(e.target.id!=="noticeForm")return;e.preventDefault();const title=document.getElementById("title").value.trim(),body=document.getElementById("body").value.trim();if(!title||!body)return;notices.unshift({title,body,date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})});localStorage.setItem("cds-demo-notices",JSON.stringify(notices));render()});
+render();
+</script>
+</body>
+</html>
