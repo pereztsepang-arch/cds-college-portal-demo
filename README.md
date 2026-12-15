@@ -4,7 +4,7 @@ A small, public, static demonstration of a student and staff portal. The sample 
 
 ## Run locally
 
-Open `index.html` in a browser. Use **View as student** or **View as staff** to explore. Posting a notice saves it only in that browser's local storage.
+Open `index.html` in a browser. Use **View as student** or **View as staff** to explore. Staff can open **Publish results**, choose a demo student, enter marks, and publish them; switch to the student view and select that profile under **Results** to see the marks. Published results and notices are saved only in that browser's local storage.
 
 ## Important
 
